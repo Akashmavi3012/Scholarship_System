@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Generated datasets & trained artifacts (reproducible via scripts)
+*.csv
+backend/ml/artifacts/*.pkl
+backend/ml/artifacts/*.joblib
+backend/ml/artifacts/*.json
+
+# Databases & env
+*.db
+*.sqlite3
+.env
+backend/.env
+frontend/.env
+
+# Node / Vite
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db

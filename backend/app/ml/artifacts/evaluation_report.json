@@ -1,0 +1,247 @@
+{
+  "trained_at": "2026-12-01T12:30:04.668911+00:00",
+  "dataset": {
+    "total_rows": 30000,
+    "train_rows": 24000,
+    "test_rows": 6000,
+    "seed": 42,
+    "features": [
+      "gpa",
+      "exam_score",
+      "family_income",
+      "dependents",
+      "distance_km",
+      "region"
+    ],
+    "gpa_mean": 2.95,
+    "exam_score_mean": 68.0,
+    "family_income_median": 41795.0,
+    "scholarship_distribution": {
+      "None": 9000,
+      "Partial (25%)": 9000,
+      "Half (50%)": 7500,
+      "Full (100%)": 4500
+    },
+    "enrollment_distribution": {
+      "Low": 9000,
+      "Medium": 11400,
+      "High": 9600
+    }
+  },
+  "models": {
+    "linear_regression": {
+      "model_key": "linear_regression",
+      "display_name": "Linear Regression",
+      "task_type": "regression",
+      "target": "financial_capacity_score",
+      "description": "Predicts continuous household financial capacity score (0-100) from academic and socioeconomic inputs.",
+      "r2": 0.4503,
+      "rmse": 11.127,
+      "mae": 8.86,
+      "mean_actual": 57.38,
+      "mean_predicted": 57.18,
+      "feature_weights": [
+        {
+          "feature": "family_income",
+          "weight": 8.8978
+        },
+        {
+          "feature": "dependents",
+          "weight": -3.1642
+        },
+        {
+          "feature": "gpa",
+          "weight": 2.0168
+        },
+        {
+          "feature": "distance_km",
+          "weight": -1.8048
+        },
+        {
+          "feature": "exam_score",
+          "weight": 1.3881
+        },
+        {
+          "feature": "region_Northeast",
+          "weight": -0.5457
+        },
+        {
+          "feature": "region_South",
+          "weight": 0.4002
+        },
+        {
+          "feature": "region_International",
+          "weight": 0.1731
+        },
+        {
+          "feature": "region_West",
+          "weight": -0.0573
+        },
+        {
+          "feature": "region_Midwest",
+          "weight": 0.0297
+        }
+      ]
+    },
+    "decision_tree": {
+      "model_key": "decision_tree",
+      "display_name": "Decision Tree Classifier",
+      "task_type": "classification",
+      "target": "scholarship_tier",
+      "description": "Recommends tuition grant tier (None, 25%, 50%, 100%) using threshold rules over merit and need.",
+      "classes": [
+        "None",
+        "Partial (25%)",
+        "Half (50%)",
+        "Full (100%)"
+      ],
+      "accuracy": 0.4223,
+      "precision_weighted": 0.4278,
+      "recall_weighted": 0.4223,
+      "f1_weighted": 0.4197,
+      "confusion_matrix": [
+        [
+          1025,
+          514,
+          239,
+          22
+        ],
+        [
+          586,
+          617,
+          506,
+          91
+        ],
+        [
+          264,
+          461,
+          634,
+          141
+        ],
+        [
+          65,
+          184,
+          393,
+          258
+        ]
+      ],
+      "feature_importances": [
+        {
+          "feature": "gpa",
+          "importance": 0.5812
+        },
+        {
+          "feature": "family_income",
+          "importance": 0.1945
+        },
+        {
+          "feature": "exam_score",
+          "importance": 0.1865
+        },
+        {
+          "feature": "dependents",
+          "importance": 0.0251
+        },
+        {
+          "feature": "distance_km",
+          "importance": 0.0127
+        },
+        {
+          "feature": "region_International",
+          "importance": 0.0
+        },
+        {
+          "feature": "region_Midwest",
+          "importance": 0.0
+        },
+        {
+          "feature": "region_Northeast",
+          "importance": 0.0
+        },
+        {
+          "feature": "region_South",
+          "importance": 0.0
+        },
+        {
+          "feature": "region_West",
+          "importance": 0.0
+        }
+      ]
+    },
+    "svm": {
+      "model_key": "svm",
+      "display_name": "Support Vector Machine (Linear SGD)",
+      "task_type": "classification",
+      "target": "enrollment_likelihood",
+      "description": "Estimates matriculation likelihood (Low, Medium, High) via L2-regularized margin classification.",
+      "classes": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "accuracy": 0.5303,
+      "precision_weighted": 0.5251,
+      "recall_weighted": 0.5303,
+      "f1_weighted": 0.5256,
+      "confusion_matrix": [
+        [
+          1027,
+          541,
+          199
+        ],
+        [
+          629,
+          928,
+          772
+        ],
+        [
+          167,
+          510,
+          1227
+        ]
+      ],
+      "feature_weights": [
+        {
+          "feature": "distance_km",
+          "importance": 0.4725
+        },
+        {
+          "feature": "gpa",
+          "importance": 0.4636
+        },
+        {
+          "feature": "exam_score",
+          "importance": 0.385
+        },
+        {
+          "feature": "region_International",
+          "importance": 0.2246
+        },
+        {
+          "feature": "dependents",
+          "importance": 0.1035
+        },
+        {
+          "feature": "region_Midwest",
+          "importance": 0.103
+        },
+        {
+          "feature": "family_income",
+          "importance": 0.0883
+        },
+        {
+          "feature": "region_Northeast",
+          "importance": 0.083
+        },
+        {
+          "feature": "region_South",
+          "importance": 0.083
+        },
+        {
+          "feature": "region_West",
+          "importance": 0.0147
+        }
+      ]
+    }
+  }
+}
